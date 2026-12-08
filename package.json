@@ -1,0 +1,31 @@
+{
+  "name": "npm-experiment",
+  "version": "1.0.0",
+  "description": "",
+  "license": "ISC",
+  "author": "emzs",
+  "type": "module",
+  "private": true,
+  "main": "index.js",
+  "scripts": {
+    "dev": "vite",
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "format": "prettier --write ."
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "@vitejs/plugin-react": "^6.3.1",
+    "eslint": "^9.39.5",
+    "eslint-plugin-react": "^7.37.5",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.2",
+    "vite": "^8.4.1"
+  },
+  "dependencies": {
+    "@tanstack/react-query": "^5.108.6",
+    "plotly.js-dist-min": "^4.3.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  }
+}
