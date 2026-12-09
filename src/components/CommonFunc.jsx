@@ -1,12 +1,13 @@
-// a custom hook that tracks a previous value using useEffect() 
-// which is always one step behind the main render cycle
-
-import { useEffect, useRef } from "react";
+import { useState } from 'react';
 
 export function usePrevious(value) {
-  const ref = useRef();
-  useEffect(() => {
-    ref.current = value;
-  });
-  return ref.current;
+  const [current, setCurrent] = useState(value);
+  const [previous, setPrevious] = useState(null);
+
+  if (value !== current) {
+    setPrevious(current);
+    setCurrent(value);
+  }
+
+  return previous;
 }

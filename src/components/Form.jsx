@@ -1,8 +1,7 @@
-
 import { useState } from "react";
 
 function Form(props) {
-  const [name, setName] = useState("");   // track user input from viewTemplate
+  const [name, setName] = useState("");
 
   function handleChange(e) {
     setName(e.target.value);
@@ -15,7 +14,7 @@ function Form(props) {
       return;
     }
     props.taskAdd(name);
-    setName("");        // clear the input after submission
+    setName("");
   }
 
   return (

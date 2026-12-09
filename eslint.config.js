@@ -24,4 +24,9 @@ export default [
   reactPlugin.configs.flat.recommended,
   reactPlugin.configs.flat["jsx-runtime"],
   reactHooks.configs.flat.recommended,
+  {
+    rules: {
+      "react/prop-types": "off",
+    },
+  },
 ];

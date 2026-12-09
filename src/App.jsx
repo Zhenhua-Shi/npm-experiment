@@ -1,50 +1,33 @@
 import { nanoid } from "nanoid";
 import { useEffect, useRef, useState } from "react";
-import Todo from "./components/Todo";                     // Default export
+import Todo from "./components/Todo";
 import Form from "./components/Form";
 import FilterButton from "./components/FilterButton";
-import { usePrevious } from "./components/CommonFunc";    // Named export
+import { usePrevious } from "./components/CommonFunc";
 
-// Named exports: suitable for a library of functions, multiple exports per file are allowed
-// Default exports: when a module only does one main thing, only one export per file, 
-// suitable for single component, class, or standalone helper
-
-// Note that a single file can have one default export along with multiple named exports: 
-// import mainFunc, { helperA, helperB } from './file.js'
-
-// useState: track and update certain object, variable, element, etc. Syntax: [current, update] = useState(initial)
-// useEffect: takes a function as an argument and runs it after rendering (side-effects)
-// useRef: store references to target specific DOM elements
-// add ref={editButtonRef} to element will link reference to the DOM element, but only after rendering
-
-// Updating value={newName} via useState's setter function (e.g., setNewName('abc')) triggers a re-render, 
-// React will automatically update the DOM element's .value property
-
-
-// values of FILTER_MAP are booleans (true or false) which allows filtering the tasks
 const FILTER_MAP = {
   All: () => true,
   Active: (task) => !task.completed,
   Completed: (task) => task.completed,
 }
-const FILTER_NAMES = Object.keys(FILTER_MAP);           // ['All', 'Active', 'Completed']
+const FILTER_NAMES = Object.keys(FILTER_MAP);
 
 
 function App(props) {
-  const [tasks, setTasks] = useState(props.tasks);      // track tasks, triggers re-render whenever tasks changes via setTasks
-  const [filterBtn, setFilterBtn] = useState("All");    // track filter button, with initial value "All"
+  const [tasks, setTasks] = useState(props.tasks);
+  const [filterBtn, setFilterBtn] = useState("All");
 
   function taskAdd(name) {
-    const newTask = { id: `todo-${nanoid()}`, name, completed: false };   // key or value can be omitted if they are the same
-    setTasks([...tasks, newTask]);    // spread operator copies existing array and append new item
+    const newTask = { id: `todo-${nanoid()}`, name, completed: false };
+    setTasks([...tasks, newTask]);
   }
 
   function taskToggleCompleted(id) {
     const updatedTasks = tasks.map((task) => {
       if (id === task.id) {
-        return { ...task, completed: !task.completed }; // return task with value of "completed" attribute overwritten (toggled)
+        return { ...task, completed: !task.completed };
       }
-      return task;  // return the original task
+      return task;
     })
     setTasks(updatedTasks);
   }
@@ -52,7 +35,7 @@ function App(props) {
   function taskEdit(id, newName) {
     const updatedTasks = tasks.map((task) => {
       if (id === task.id) {
-        return { ...task, name: newName };  // return task with a new name, overwritten similarly as { ...task, completed: !task.completed }
+        return { ...task, name: newName };
       }
       return task;
     });
@@ -60,7 +43,7 @@ function App(props) {
   }
 
   function taskDelete(id) {
-    setTasks(tasks.filter((task) => id !== task.id));   // task with the provided id is filtered out
+    setTasks(tasks.filter((task) => id !== task.id));
   }
 
   const todoComponents = tasks.filter(FILTER_MAP[filterBtn]).map((task) => (
@@ -86,18 +69,15 @@ function App(props) {
 
   const tasksNoun = todoComponents.length === 1 ? "task" : "tasks";
   const headingText = `${todoComponents.length} ${tasksNoun} (✓: completed)`;  
-  const listHeadingRef = useRef(null);                  // reference to <h2> element via ref attribute
+  const listHeadingRef = useRef(null);
   const prevTaskLength = usePrevious(tasks.length);
 
   useEffect(() => {
     if (tasks.length < prevTaskLength) {
       listHeadingRef.current.focus();
     }
-  }, [tasks.length, prevTaskLength]);   // the logic of useEffect depends on both tasks.length and prevTaskLength
+  }, [tasks.length, prevTaskLength]);
 
-  // tabindex="-1" makes heading element focusable
-  // className="todoapp stack-large" will create two class names for the same element (for CSS manipulation)
-  
   return (
     <div className="todoapp stack-large">
       <h1>Simple Todo App</h1>

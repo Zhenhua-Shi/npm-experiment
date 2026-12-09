@@ -2,11 +2,11 @@ import { useEffect, useRef, useState } from "react";
 import { usePrevious } from "./CommonFunc";
 
 function Todo(props) {
-  const [isEditing, setEditing] = useState(false);  // track if Editing is active
-  const [newName, setNewName] = useState("");       // track user input from editingTemplate
-  const editFieldRef = useRef(null);                // store a reference to edit field
-  const editButtonRef = useRef(null);               // store a reference to edit button
-  const wasEditing = usePrevious(isEditing);        // track previous value of isEditing
+  const [isEditing, setEditing] = useState(false);
+  const [newName, setNewName] = useState("");
+  const editFieldRef = useRef(null);
+  const editButtonRef = useRef(null);
+  const wasEditing = usePrevious(isEditing);
 
   function handleChange(e) {
     setNewName(e.target.value);
@@ -31,7 +31,7 @@ function Todo(props) {
           id={props.id}
           className="todo-text"
           type="text"
-          value={newName}           // This will keep HTML page updated
+          value={newName}
           onChange={handleChange}
           ref={editFieldRef}
         />
@@ -82,17 +82,13 @@ function Todo(props) {
     </div>
   );
 
-  // console.log(editButtonRef.current);
-  // runs side effect after rendering, perfect for assistive technology focus management
-  // second list of arguments let useEffect() only run when any argument changes
-
   useEffect(() => {
     if (!wasEditing && isEditing) {
-      editFieldRef.current.focus();   // focus on the editing field
+      editFieldRef.current.focus();
     } else if (wasEditing && !isEditing) {
-      editButtonRef.current.focus();  // focus back on Edit button
+      editButtonRef.current.focus();
     }
-  }, [wasEditing, isEditing]);  // the logic of useEffect depends on both wasEditing and isEditing
+  }, [wasEditing, isEditing]);
 
   return <li className="todo">{isEditing ? editingTemplate : viewTemplate}</li>;
 }
